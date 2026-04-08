@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Pasapalos</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+min-height: 100vh;
+padding: 20px;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+background: white;
+border-radius: 15px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+overflow: hidden;
+}
+.header {
+background: linear-gradient(135deg, #E63946 0%, #FF6B35 100%);
+color: white;
+padding: 30px;
+text-align: center;
+}
+.header h1 {
+font-size: 2.5em;
+margin-bottom: 10px;
+}
+.header p {
+font-size: 1.1em;
+opacity: 0.95;
+}
+.form-container {
+padding: 30px;
+}
+.category {
+margin-bottom: 30px;
+border: 2px solid #FFD3B6;
+border-radius: 10px;
+overflow: hidden;
+}
+.category-header {
+background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+color: white;
+padding: 15px 20px;
+font-size: 1.3em;
+font-weight: bold;
+}
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+gap: 15px;
+padding: 20px;
+}
+.product-card {
+border: 2px solid #FFD3B6;
+border-radius: 8px;
+padding: 15px;
+background: #FFFBF7;
+transition: all 0.3s ease;
+}
+.product-card:hover {
+border-color: #FF6B35;
+box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+transform: translateY(-2px);
+}
+.product-name {
+font-size: 1.1em;
+font-weight: bold;
+color: #D32F2F;
+margin-bottom: 10px;
+}
+.product-info {
+display: flex;
+justify-content: space-between;
+margin-bottom: 10px;
+font-size: 0.9em;
+color: #666;
+}
+.price {
+color: #E63946;
+font-weight: bold;
+font-size: 1.2em;
+}
+.quantity-control {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 10px;
+}
+.quantity-control button {
+width: 35px;
+height: 35px;
+border: none;
+border-radius: 50%;
+background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+color: white;
+font-size: 1.2em;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.quantity-control button:hover {
+background: linear-gradient(135deg, #FF6B35 0%, #E63946 100%);
+transform: scale(1.1);
+}
+.quantity-control input {
+width: 60px;
+text-align: center;
+padding: 8px;
+border: 2px solid #FFD3B6;
+border-radius: 5px;
+font-size: 1em;
+}
+.quantity-control input:focus {
+outline: none;
+border-color: #FF6B35;
+}
+.preparation-type {
+display: flex;
+gap: 10px;
+margin-bottom: 10px;
+}
+.preparation-type label {
+display: flex;
+align-items: center;
+gap: 5px;
+cursor: pointer;
+font-size: 0.9em;
+color: #555;
+}
+.preparation-type input[type="radio"] {
+accent-color: #FF6B35;
+}
+.product-total {
+text-align: right;
+font-weight: bold;
+color: #E63946;
+font-size: 1.1em;
+}
+.summary-section {
+background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+color: white;
+padding: 30px;
+margin-top: 30px;
+border-radius: 10px;
+}
+.summary-title {
+font-size: 1.5em;
+margin-bottom: 20px;
+text-align: center;
+}
+.summary-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+margin-bottom: 20px;
+}
+.summary-item {
+background: rgba(255,255,255,0.15);
+padding: 15px;
+border-radius: 8px;
+text-align: center;
+}
+.summary-item .label {
+font-size: 0.9em;
+opacity: 0.95;
+margin-bottom: 5px;
+}
+.summary-item .value {
+font-size: 1.5em;
+font-weight: bold;
+}
+.total-section {
+background: white;
+color: #333;
+padding: 20px;
+border-radius: 8px;
+text-align: center;
+margin-top: 20px;
+}
+.total-section .total-label {
+font-size: 1.2em;
+margin-bottom: 10px;
+color: #2E7D32;
+}
+.total-section .total-amount {
+font-size: 2.5em;
+font-weight: bold;
+color: #E63946;
+}
+.action-buttons {
+display: flex;
+gap: 15px;
+margin-top: 30px;
+flex-wrap: wrap;
+}
+.btn {
+flex: 1;
+min-width: 200px;
+padding: 15px 30px;
+border: none;
+border-radius: 8px;
+font-size: 1.1em;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+.btn-primary {
+background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+color: white;
+}
+.btn-primary:hover {
+background: linear-gradient(135deg, #FF6B35 0%, #E63946 100%);
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+}
+.btn-secondary {
+background: #F5F5F5;
+color: #555;
+border: 2px solid #DDD;
+}
+.btn-secondary:hover {
+background: #E0E0E0;
+}
+.btn-whatsapp {
+background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+color: white;
+}
+.btn-whatsapp:hover {
+background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+transform: translateY(-2px);
+box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+}
+.order-details {
+background: #f9f9f9;
+padding: 20px;
+border-radius: 8px;
+margin-top: 20px;
+max-height: 300px;
+overflow-y: auto;
+opacity: 0.75;
+}
+.order-details h3 {
+margin-bottom: 15px;
+color: #2E7D32;
+opacity: 0.75;
+}
+.order-item {
+display: flex;
+justify-content: space-between;
+padding: 8px 0;
+border-bottom: 1px solid #e0e0e0;
+color: #757575;
+opacity: 0.75;
+}
+.order-item:last-child {
+border-bottom: none;
+}
+.order-item strong {
+color: #555555;
+opacity: 0.75;
+}
+.order-item span {
+color: #757575;
+opacity: 0.75;
+}
+@media (max-width: 768px) {
+.product-grid {
+grid-template-columns: 1fr;
+}
+.header h1 {
+font-size: 1.8em;
+}
+.action-buttons {
+flex-direction: column;
+}
+.btn {
+min-width: 100%;
+}
+}
+.hidden {
+display: none;
+}
+.notification {
+position: fixed;
+top: 20px;
+right: 20px;
+background: #4CAF50;
+color: white;
+padding: 15px 25px;
+border-radius: 8px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+transform: translateX(400px);
+transition: transform 0.3s ease;
+z-index: 1000;
+}
+.notification.show {
+transform: translateX(0);
+}
+.notification.error {
+background: #E63946;
+}
+.customer-info {
+background: #FFFBF7;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+border: 2px solid #FFD3B6;
+}
+.customer-info h3 {
+margin-bottom: 15px;
+color: #E63946;
+}
+.form-group {
+margin-bottom: 15px;
+}
+.form-group label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+color: #333;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+width: 100%;
+padding: 12px;
+border: 2px solid #FFD3B6;
+border-radius: 8px;
+font-size: 1em;
+transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+outline: none;
+border-color: #FF6B35;
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+}
+@media (max-width: 768px) {
+.form-row {
+grid-template-columns: 1fr;
+}
+}
+.whatsapp-info {
+background: rgba(37, 211, 102, 0.1);
+border: 2px solid #25D366;
+border-radius: 8px;
+padding: 15px;
+margin-bottom: 20px;
+text-align: center;
+}
+.whatsapp-info p {
+color: #128C7E;
+font-weight: bold;
+margin-bottom: 5px;
+}
+.whatsapp-info a {
+color: #25D366;
+text-decoration: none;
+font-weight: bold;
+}
+.whatsapp-info a:hover {
+text-decoration: underline;
+}
+.category-icon {
+margin-right: 10px;
+}
+
+/* ==========================================
+FORMAS DE PAGO
+========================================== */
+.payment-section {
+    background: #fff3e0;
+    border: 2px solid #FF6B35;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+    color: #333;
+    animation: fadeIn 0.5s ease-out;
+}
+.payment-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #E63946;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.payment-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.payment-option-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #FFD3B6;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    color: #555;
+}
+.payment-option-label:hover {
+    border-color: #FF6B35;
+    background: #FFFBF7;
+}
+.payment-option-label input[type="radio"] {
+    accent-color: #FF6B35;
+    width: 18px;
+    height: 18px;
+}
+.payment-option-label.selected {
+    border-color: #2E7D32;
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+.payment-info-box {
+    background: #E8F5E9;
+    border-left: 5px solid #2E7D32;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    color: #1B5E20;
+    line-height: 1.5;
+}
+.payment-info-box strong {
+    color: #D32F2F;
+}
+
+/* ==========================================
+BOTÓN PROCESAR PAGO
+========================================== */
+.payment-action-container {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed #FFD3B6;
+}
+.btn-payment {
+    background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+    color: white;
+    min-width: 250px;
+}
+.btn-payment:hover {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+}
+
+/* ==========================================
+MODAL DATOS BANCARIOS
+========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #FFD3B6;
+}
+.modal-header h3 {
+    color: #1976D2;
+    font-size: 1.4em;
+}
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+}
+.modal-close:hover {
+    color: #E63946;
+}
+.bank-info {
+    background: #F5F9FF;
+    border: 2px solid #BBDEFB;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.bank-info h4 {
+    color: #1976D2;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.bank-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #BBDEFB;
+}
+.bank-detail:last-child {
+    border-bottom: none;
+}
+.bank-detail .label {
+    color: #666;
+    font-weight: 500;
+}
+.bank-detail .value {
+    color: #333;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 1.1em;
+}
+.copy-btn {
+    background: #1976D2;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin-left: 10px;
+    transition: background 0.3s ease;
+}
+.copy-btn:hover {
+    background: #1565C0;
+}
+.modal-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #FFD3B6;
+}
+.modal-footer p {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🍽️ Pasapalos EL CASTILLO</h1>
+<p>Hechos en casa, Hechos con Amor</p>
+<p>Selecciona tus productos favoritos y envía tu pedido por WhatsApp</p>
+</div>
+<form id="orderForm" class="form-container">
+<!-- Información del Cliente -->
+<div class="customer-info">
+<h3>📋 Información del Cliente</h3>
+<div class="form-row">
+<div class="form-group">
+<label for="customerName">Nombre Completo *</label>
+<input type="text" id="customerName" placeholder="Tu nombre" required>
+</div>
+<div class="form-group">
+<label for="customerPhone">Teléfono *</label>
+<input type="tel" id="customerPhone" placeholder="Tu teléfono" required>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="deliveryDate">Fecha de Entrega *</label>
+<input type="date" id="deliveryDate" required>
+</div>
+<div class="form-group">
+<label for="deliveryTime">Hora de Entrega *</label>
+<select id="deliveryTime" required>
+<option value="">Seleccionar hora</option>
+<option value="8:00 AM">8:00 AM</option>
+<option value="9:00 AM">9:00 AM</option>
+<option value="10:00 AM">10:00 AM</option>
+<option value="11:00 AM">11:00 AM</option>
+<option value="12:00 PM">12:00 PM</option>
+<option value="1:00 PM">1:00 PM</option>
+<option value="2:00 PM">2:00 PM</option>
+<option value="3:00 PM">3:00 PM</option>
+<option value="4:00 PM">4:00 PM</option>
+<option value="5:00 PM">5:00 PM</option>
+<option value="6:00 PM">6:00 PM</option>
+<option value="7:00 PM">7:00 PM</option>
+<option value="8:00 PM">8:00 PM</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="deliveryAddress">Dirección de Entrega</label>
+<textarea id="deliveryAddress" rows="2" placeholder="Dirección completa (opcional)"></textarea>
+</div>
+<div class="form-group">
+<label for="additionalNotes">Notas Adicionales</label>
+<textarea id="additionalNotes" rows="2" placeholder="Comentarios adicionales (opcional)"></textarea>
+</div>
+</div>
+<!-- Información de WhatsApp -->
+<div class="whatsapp-info">
+<p>📱 Tu pedido será enviado a:</p>
+<a href="https://wa.me/584126709834" target="_blank">+58 412-6709834</a>
+</div>
+<!-- TEQUEÑOS -->
+<div class="category">
+<div class="category-header">🥟 TEQUEÑOS</div>
+<div class="product-grid">
+<div class="product-card" data-product="Tequeño Queso" data-price="40.000">
+<div class="product-name">Tequeño Queso</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$40.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_queso" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_queso" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tequeño Queso Jamón" data-price="45.000">
+<div class="product-name">Tequeño Queso Jamón</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_queso_jamón" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_queso_jamón" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tequeño Salchicha" data-price="40.000">
+<div class="product-name">Tequeño Salchicha</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$40.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_salchicha" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_salchicha" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tequeño Bocadillo Queso" data-price="45.000">
+<div class="product-name">Tequeño Bocadillo Queso</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_bocadillo" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_bocadillo" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tequeño Queso Tocineta" data-price="45.000">
+<div class="product-name">Tequeño Queso Tocineta</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_tocineta" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_tocineta" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tequeño Oregano" data-price="40.000">
+<div class="product-name">Tequeño Oregano</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$40.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_tequeño_oregano" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_tequeño_oregano" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+</div>
+</div>
+<!-- PASTELITOS -->
+<div class="category">
+<div class="category-header">🥧 PASTELITOS</div>
+<div class="product-grid">
+<div class="product-card" data-product="Pastelito de Pollo" data-price="45.000">
+<div class="product-name">Pastelito de Pollo</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_pastelito_pollo" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_pastelito_pollo" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Pastelito de Carne" data-price="44.000">
+<div class="product-name">Pastelito de Carne</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$44.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_pastelito_carne" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_pastelito_carne" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Pastelito de Queso" data-price="40.000">
+<div class="product-name">Pastelito de Queso</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$40.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_pastelito_queso" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_pastelito_queso" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Pastelito de Queso Bocadillo" data-price="45.000">
+<div class="product-name">Pastelito de Queso Bocadillo</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_pastelito_bocadillo" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_pastelito_bocadillo" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Pastelito Pizza" data-price="45.000">
+<div class="product-name">Pastelito Pizza</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$45.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_pastelito_pizza" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_pastelito_pizza" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+</div>
+</div>
+<!-- EMPANADITAS -->
+<div class="category">
+<div class="category-header">🥟 EMPANADITAS</div>
+<div class="product-grid">
+<div class="product-card" data-product="Empanadita de Carne" data-price="44.000">
+<div class="product-name">Empanadita de Carne</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$44.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_empanadita_carne" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_empanadita_carne" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Empanadita de Pollo" data-price="44.000">
+<div class="product-name">Empanadita de Pollo</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$44.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="preparation-type">
+<label>
+<input type="radio" name="prep_empanadita_pollo" value="Fritos" checked> Fritos
+</label>
+<label>
+<input type="radio" name="prep_empanadita_pollo" value="Crudos"> Crudos
+</label>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+</div>
+</div>
+<!-- MINIS -->
+<div class="category">
+<div class="category-header">🍕 MINIS</div>
+<div class="product-grid">
+<div class="product-card" data-product="Mini Pizzas" data-price="65.000">
+<div class="product-name">Mini Pizzas</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Mini Hamburguesas" data-price="65.000">
+<div class="product-name">Mini Hamburguesas</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Mini Hot Dogs" data-price="65.000">
+<div class="product-name">Mini Hot Dogs</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.0000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Mini Cachapas" data-price="65.000">
+<div class="product-name">Mini Cachapas</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Mini Hallacas" data-price="65.000">
+<div class="product-name">Mini Hallaquitas Picantes</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Bolitas de Carne" data-price="55.000">
+<div class="product-name">Bolitas de Carne</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Tartaletas Saladas" data-price="65.000">
+<div class="product-name">Tartaletas Saladas</div>
+<div class="product-info">
+<span>Bandeja de 50 Unid.</span>
+<span class="price">$65.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+</div>
+</div>
+<!-- CREMAS Y SALSAS -->
+<div class="category">
+<div class="category-header">🥣 CREMAS Y SALSAS</div>
+<div class="product-grid">
+<div class="product-card" data-product="Salsa de Tocineta" data-price="55.000">
+<div class="product-name">Salsa de Tocineta</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Crema de Pollo" data-price="55.000">
+<div class="product-name">Crema de Pollo</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000r</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Salsa Tártara" data-price="55.000">
+<div class="product-name">Salsa Tártara</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Salsa de Ajo" data-price="55.000">
+<div class="product-name">Salsa de Ajo</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Salsa Picante" data-price="55.000">
+<div class="product-name">Salsa Picante</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+<div class="product-card" data-product="Guasacaca" data-price="55.000">
+<div class="product-name">Guasacaca</div>
+<div class="product-info">
+<span>Recipiente de 750ml.</span>
+<span class="price">$55.000</span>
+</div>
+<div class="quantity-control">
+<button type="button" onclick="changeQuantity(this, -1)">-</button>
+<input type="number" min="0" value="0" onchange="calculateTotal()">
+<button type="button" onclick="changeQuantity(this, 1)">+</button>
+</div>
+<div class="product-total">Total: $<span class="amount">0.00</span></div>
+</div>
+</div>
+</div>
+<!-- RESUMEN DEL PEDIDO -->
+<div class="summary-section">
+<h2 class="summary-title">📋 Resumen del Pedido</h2>
+<div class="summary-grid">
+<div class="summary-item">
+<div class="label">Total de Productos</div>
+<div class="value" id="totalProducts">0</div>
+</div>
+<div class="summary-item">
+<div class="label">Total de Bandejas</div>
+<div class="value" id="totalTrays">0</div>
+</div>
+<div class="summary-item">
+<div class="label">Productos Fritos</div>
+<div class="value" id="totalFried">0</div>
+</div>
+<div class="summary-item">
+<div class="label">Productos Crudos</div>
+<div class="value" id="totalRaw">0</div>
+</div>
+</div>
+<div class="total-section">
+<div class="total-label">💰 TOTAL A PAGAR</div>
+<div class="total-amount">$<span id="grandTotal">0.000</span> $COP</div>
+</div>
+<div class="order-details hidden" id="orderDetails">
+<h3>Detalle del Pedido</h3>
+<div id="orderItems"></div>
+</div>
+
+<!-- ==========================================
+FORMAS DE PAGO
+========================================== -->
+<div id="paymentSection" class="payment-section hidden">
+    <div class="payment-title">💳 Formas de Pago</div>
+    
+    <div class="payment-info-box">
+        <strong>⚠️ Importante:</strong> Para la confirmación debe cancelar la totalidad del pedido o al menos el 50% del total a pagar.
+    </div>
+
+    <div class="payment-options">
+        <label class="payment-option-label" onclick="selectPaymentOption(this)">
+            <input type="radio" name="paymentMethod" value="Efectivo" required>
+            Efectivo
+        </label>
+        <label class="payment-option-label" onclick="selectPaymentOption(this)">
+            <input type="radio" name="paymentMethod" value="Pago Móvil" required>
+            Pago Móvil
+        </label>
+        <label class="payment-option-label" onclick="selectPaymentOption(this)">
+            <input type="radio" name="paymentMethod" value="Transferencia" required>
+            Transferencia
+        </label>
+    </div>
+
+    <!-- Botón Procesar Pago (solo para Pago Móvil y Transferencia) -->
+    <div id="paymentActionContainer" class="payment-action-container hidden">
+        <button type="button" class="btn btn-payment" onclick="openBankModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.5L19.5 8 12 11.5 4.5 8 12 4.5zM4 9.5l7 3.5v7.5l-7-3.5V9.5zm9 11v-7.5l7-3.5v7.5l-7 3.5z"/>
+            </svg>
+            Procesar Pago
+        </button>
+    </div>
+
+    <div class="action-buttons" style="margin-top: 20px;">
+        <button type="button" class="btn btn-secondary" onclick="hidePaymentSection()">⬅ Volver</button>
+        <button type="button" class="btn btn-whatsapp" onclick="finalizeOrder()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Confirmar y Enviar a WhatsApp
+        </button>
+    </div>
+</div>
+
+<div class="action-buttons">
+<button type="button" class="btn btn-secondary" onclick="resetForm()">🔄 Limpiar Todo</button>
+<button type="button" class="btn btn-primary" onclick="showOrderDetails()">📄 Ver Detalle</button>
+<button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+</svg>
+Enviar por WhatsApp
+</button>
+</div>
+</div>
+</form>
+</div>
+
+<!-- ==========================================
+MODAL DATOS BANCARIOS
+========================================== -->
+<div id="bankModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🏦 Datos Bancarios</h3>
+			<p>Transferecias y PagoMóvil</p>
+            <button type="button" class="modal-close" onclick="closeBankModal()">&times;</button>
+        </div>
+        
+        <div class="bank-info">
+            <h4>🏛️ BANCO DIGITAL DE LOS TRABAJADORES (Banco Bicentenario)</h4>
+            <div class="bank-detail">
+                <span class="label">Titular:</span>
+                <span class="value">Xiorelis Porras</span>
+            </div>
+            <div class="bank-detail">
+                <span class="label">Cédula:</span>
+                <span class="value">V-12.517.017 <button class="copy-btn" onclick="copyToClipboard('V-12.345.678')">📋</button></span>
+            </div>
+            <div class="bank-detail">
+                <span class="label">Cuenta Corriente:</span>
+                <span class="value">0175-0032 59 0010138112 <button class="copy-btn" onclick="copyToClipboard('01020000000000000000')">📋</button></span>
+            </div>
+            <div class="bank-detail">
+                <span class="label">Teléfono:</span>
+                <span class="value">0412-6709834<button class="copy-btn" onclick="copyToClipboard('0412-6709834')">📋</button></span>
+            </div>
+        </div>
+
+        <div class="bank-info">
+            <h4>📱 PAGO MÓVIL</h4>
+            <div class="bank-detail">
+                <span class="label">Banco:</span>
+                <span class="value">Banco de Venezuela (0102)</span>
+            </div>
+            <div class="bank-detail">
+                <span class="label">Teléfono:</span>
+                <span class="value">0414-5234372 <button class="copy-btn" onclick="copyToClipboard('04247809361')">📋</button></span>
+            </div>
+            <div class="bank-detail">
+                <span class="label">Cédula:</span>
+                <span class="value">V-10.555.833 <button class="copy-btn" onclick="copyToClipboard('V-12.345.678')">📋</button></span>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <p>✅ Una vez realizado el pago, envía el comprobante por WhatsApp para confirmar tu pedido.</p>
+            <button type="button" class="btn btn-secondary" onclick="closeBankModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification"></div>
+<script>
+// Número de WhatsApp
+const WHATSAPP_NUMBER = '584126709834';
+// Establecer fecha mínima como hoy
+document.addEventListener('DOMContentLoaded', () => {
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('deliveryDate').min = today;
+calculateTotal();
+});
+// Cambiar cantidad
+function changeQuantity(button, change) {
+const input = button.parentElement.querySelector('input');
+let value = parseInt(input.value) || 0;
+value += change;
+if (value < 0) value = 0;
+input.value = value;
+calculateTotal();
+}
+// Calcular totales
+function calculateTotal() {
+let grandTotal = 0;
+let totalProducts = 0;
+let totalTrays = 0;
+let totalFried = 0;
+let totalRaw = 0;
+document.querySelectorAll('.product-card').forEach(card => {
+const quantity = parseInt(card.querySelector('input').value) || 0;
+const price = parseFloat(card.dataset.price) || 0;
+const productTotal = quantity * price;
+card.querySelector('.amount').textContent = productTotal.toFixed(2);
+grandTotal += productTotal;
+totalProducts += quantity;
+totalTrays += quantity;
+const prepRadio = card.querySelector('input[type="radio"]:checked');
+if (prepRadio) {
+if (prepRadio.value === 'Fritos') {
+totalFried += quantity;
+} else if (prepRadio.value === 'Crudos') {
+totalRaw += quantity;
+}
+}
+});
+document.getElementById('totalProducts').textContent = totalProducts;
+document.getElementById('totalTrays').textContent = totalTrays;
+document.getElementById('totalFried').textContent = totalFried;
+document.getElementById('totalRaw').textContent = totalRaw;
+document.getElementById('grandTotal').textContent = grandTotal.toFixed(2);
+return { grandTotal, totalProducts, totalTrays, totalFried, totalRaw };
+}
+// Mostrar detalle del pedido
+function showOrderDetails() {
+const orderItemsDiv = document.getElementById('orderItems');
+const orderDetailsDiv = document.getElementById('orderDetails');
+orderItemsDiv.innerHTML = '';
+let hasItems = false;
+document.querySelectorAll('.product-card').forEach(card => {
+const quantity = parseInt(card.querySelector('input').value) || 0;
+if (quantity > 0) {
+hasItems = true;
+const productName = card.dataset.product;
+const price = parseFloat(card.dataset.price) || 0;
+const total = quantity * price;
+const prepRadio = card.querySelector('input[type="radio"]:checked');
+const preparation = prepRadio ? prepRadio.value : 'N/A';
+const itemDiv = document.createElement('div');
+itemDiv.className = 'order-item';
+itemDiv.innerHTML = `
+<span><strong>${productName}</strong> (${preparation}) - ${quantity} bandeja(s)</span>
+<span>$${total.toFixed(2)}</span>
+`;
+orderItemsDiv.appendChild(itemDiv);
+}
+});
+if (!hasItems) {
+orderItemsDiv.innerHTML = '<p style="text-align: center; color: #666;">No hay productos seleccionados</p>';
+}
+orderDetailsDiv.classList.remove('hidden');
+orderDetailsDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==========================================
+// FUNCIONES DE PAGO Y ENVÍO
+// ==========================================
+
+function selectPaymentOption(label) {
+    document.querySelectorAll('.payment-option-label').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+    label.querySelector('input').checked = true;
+    
+    // Mostrar/Ocultar botón Procesar Pago según la opción seleccionada
+    const paymentMethod = label.querySelector('input').value;
+    const paymentActionContainer = document.getElementById('paymentActionContainer');
+    
+    if (paymentMethod === 'Pago Móvil' || paymentMethod === 'Transferencia') {
+        paymentActionContainer.classList.remove('hidden');
+    } else {
+        paymentActionContainer.classList.add('hidden');
+    }
+}
+
+function hidePaymentSection() {
+    document.getElementById('paymentSection').classList.add('hidden');
+    document.querySelector('.btn-whatsapp[onclick="sendToWhatsApp()"]').classList.remove('hidden');
+}
+
+function sendToWhatsApp() {
+    const totals = calculateTotal();
+    const customerName = document.getElementById('customerName').value.trim();
+    const customerPhone = document.getElementById('customerPhone').value.trim();
+    const deliveryDate = document.getElementById('deliveryDate').value;
+    const deliveryTime = document.getElementById('deliveryTime').value;
+
+    if (!customerName) {
+        showNotification('⚠️ Por favor ingresa tu nombre', true);
+        document.getElementById('customerName').focus();
+        return;
+    }
+    if (!customerPhone) {
+        showNotification('⚠️ Por favor ingresa tu teléfono', true);
+        document.getElementById('customerPhone').focus();
+        return;
+    }
+    if (!deliveryDate) {
+        showNotification('⚠️ Por favor selecciona la fecha de entrega', true);
+        document.getElementById('deliveryDate').focus();
+        return;
+    }
+    if (!deliveryTime) {
+        showNotification('⚠️ Por favor selecciona la hora de entrega', true);
+        document.getElementById('deliveryTime').focus();
+        return;
+    }
+    if (totals.totalProducts === 0) {
+        showNotification('⚠️ Por favor selecciona al menos un producto', true);
+        return;
+    }
+
+    const paymentSection = document.getElementById('paymentSection');
+    paymentSection.classList.remove('hidden');
+    paymentSection.scrollIntoView({ behavior: 'smooth' });
+    
+    document.querySelector('.btn-whatsapp[onclick="sendToWhatsApp()"]').classList.add('hidden');
+}
+
+function finalizeOrder() {
+    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked');
+    
+    if (!paymentMethod) {
+        showNotification('⚠️ Por favor selecciona una forma de pago', true);
+        return;
+    }
+
+    const totals = calculateTotal();
+    const customerName = document.getElementById('customerName').value.trim();
+    const customerPhone = document.getElementById('customerPhone').value.trim();
+    const deliveryDate = document.getElementById('deliveryDate').value;
+    const deliveryTime = document.getElementById('deliveryTime').value;
+    const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+    const additionalNotes = document.getElementById('additionalNotes').value.trim();
+    const selectedPayment = paymentMethod.value;
+
+    let orderMessage = `🍽️ *NUEVO PEDIDO DE PASAPALOS*
+`;
+    orderMessage += `───────────────────────────
+`;
+    orderMessage += `👤 *DATOS DEL CLIENTE*
+`;
+    orderMessage += `───────────────────────────
+`;
+    orderMessage += `*Nombre:* ${customerName}
+`;
+    orderMessage += `*Teléfono:* ${customerPhone}
+`;
+    orderMessage += `*Fecha:* ${formatDate(deliveryDate)}
+`;
+    orderMessage += `*Hora:* ${deliveryTime}
+`;
+    if (deliveryAddress) {
+        orderMessage += `*Dirección:* ${deliveryAddress}
+`;
+    }
+    if (additionalNotes) {
+        orderMessage += `*Notas:* ${additionalNotes}
+`;
+    }
+    orderMessage += `
+───────────────────────────
+`;
+    orderMessage += `📦 *DETALLE DEL PEDIDO*
+`;
+    orderMessage += `───────────────────────────
+`;
+    let itemCount = 0;
+    document.querySelectorAll('.product-card').forEach(card => {
+        const quantity = parseInt(card.querySelector('input').value) || 0;
+        if (quantity > 0) {
+            itemCount++;
+            const productName = card.dataset.product;
+            const price = parseFloat(card.dataset.price) || 0;
+            const total = quantity * price;
+            const prepRadio = card.querySelector('input[type="radio"]:checked');
+            const preparation = prepRadio ? prepRadio.value : 'N/A';
+            orderMessage += `
+${itemCount}. *${productName}*
+`;
+            orderMessage += `   Preparación: ${preparation}
+`;
+            orderMessage += `   Cantidad: ${quantity} bandeja(s)
+`;
+            if (price > 0) {
+                orderMessage += `   Precio: $${price.toFixed(2)} c/u
+`;
+                orderMessage += `   Subtotal: $${total.toFixed(2)}
+`;
+            } else {
+                orderMessage += `   Precio: Consultar
+`;
+            }
+        }
+    });
+    orderMessage += `
+───────────────────────────
+`;
+    orderMessage += `💰 *RESUMEN*
+`;
+    orderMessage += `───────────────────────────
+`;
+    orderMessage += `*Total Bandejas:* ${totals.totalTrays}
+`;
+    orderMessage += `*Fritos:* ${totals.totalFried} | *Crudos:* ${totals.totalRaw}
+`;
+    orderMessage += `*Método de Pago:* ${selectedPayment}
+`;
+    orderMessage += `
+*💵 TOTAL A PAGAR: $${totals.grandTotal.toFixed(2)} $COP*
+`;
+    orderMessage += `
+───────────────────────────
+`;
+    orderMessage += `📍 *Pedido generado desde la página web*
+`;
+    orderMessage += `📅 ${new Date().toLocaleDateString('es-VE', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+    })}`;
+
+    const encodedMessage = encodeURIComponent(orderMessage);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
+    showNotification('✅ Redirigiendo a WhatsApp...');
+}
+
+function formatDate(dateString) {
+const date = new Date(dateString);
+return date.toLocaleDateString('es-VE', {
+weekday: 'long',
+year: 'numeric',
+month: 'long',
+day: 'numeric'
+});
+}
+
+function resetForm() {
+if (confirm('¿Estás seguro de que deseas limpiar todo el pedido?')) {
+document.querySelectorAll('.product-card input[type="number"]').forEach(input => {
+input.value = 0;
+});
+document.querySelectorAll('.product-card input[type="radio"]').forEach(radio => {
+if (radio.value === 'Fritos') radio.checked = true;
+});
+document.getElementById('customerName').value = '';
+document.getElementById('customerPhone').value = '';
+document.getElementById('deliveryDate').value = '';
+document.getElementById('deliveryTime').value = '';
+document.getElementById('deliveryAddress').value = '';
+document.getElementById('additionalNotes').value = '';
+document.getElementById('orderDetails').classList.add('hidden');
+document.getElementById('paymentSection').classList.add('hidden');
+document.querySelectorAll('input[name="paymentMethod"]').forEach(r => r.checked = false);
+document.querySelectorAll('.payment-option-label').forEach(l => l.classList.remove('selected'));
+document.getElementById('paymentActionContainer').classList.add('hidden');
+document.querySelector('.btn-whatsapp[onclick="sendToWhatsApp()"]').classList.remove('hidden');
+calculateTotal();
+showNotification('🔄 Pedido limpiado exitosamente');
+}
+}
+
+function showNotification(message, isError = false) {
+const notification = document.getElementById('notification');
+notification.textContent = message;
+notification.className = 'notification show' + (isError ? ' error' : '');
+setTimeout(() => {
+notification.classList.remove('show');
+}, 3000);
+}
+
+// ==========================================
+// FUNCIONES DEL MODAL BANCARIO
+// ==========================================
+
+function openBankModal() {
+    const modal = document.getElementById('bankModal');
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBankModal() {
+    const modal = document.getElementById('bankModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showNotification('📋 Copiado al portapapeles');
+    }).catch(() => {
+        showNotification('⚠️ No se pudo copiar', true);
+    });
+}
+
+// Cerrar modal al hacer clic fuera
+document.getElementById('bankModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeBankModal();
+    }
+});
+
+// Escuchar cambios en los radios de preparación
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+radio.addEventListener('change', calculateTotal);
+});
+</script>
+</body>
+</html>
